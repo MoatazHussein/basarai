@@ -167,7 +167,7 @@ When a brand has a completed brand kit (from Phase 5), the generator automatical
     `{sanitized-brand-name}-{preset-identifier}-{YYYYMMDD-HHmmss}.png`
 
     Sanitization and formatting rules:
-    - **`sanitized-brand-name`**: start from the brand's `name`, lowercase it, replace every character that is not `a–z` or `0–9` with a hyphen (`-`), collapse consecutive hyphens into one, trim leading and trailing hyphens, and truncate to a maximum of **40 characters**. If the result is empty (e.g., a brand named entirely with non-ASCII characters), use the literal string `brand`.
+    - **`sanitized-brand-name`**: start from the brand's `name`, lowercase it, replace every character that is not a letter or digit in any script (Arabic, CJK, Latin, …; combining marks such as Arabic harakat are kept) with a hyphen (`-`), collapse consecutive hyphens into one, trim leading and trailing hyphens, and truncate to a maximum of **40 characters**. If the result is empty (e.g., a brand named entirely with punctuation), use the literal string `brand`. Example: "مقهى الصباح" → `مقهى-الصباح`.
     - **`preset-identifier`**: the preset's stable identifier from Reference Table A, used as-is (e.g., `instagram_post`, `youtube_thumbnail`).
     - **`YYYYMMDD-HHmmss`**: the generation's `completed_at` timestamp formatted in **UTC**, zero-padded (e.g., `20260411-143052`).
     - **Example**: a brand named "My Brand!" generating an Instagram Post at 2026-04-11 14:30:52 UTC produces `my-brand-instagram_post-20260411-143052.png`.

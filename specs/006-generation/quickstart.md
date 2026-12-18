@@ -219,7 +219,7 @@ Hard to reliably trigger. Acceptable substitute: temporarily lower `backend/app/
 
    matching the example in FR-034.
 4. Test edge cases:
-   - Brand named `日本語` (non-ASCII only) → filename starts with `brand-` (fallback).
+   - Brand named `مقهى الصباح` (Arabic) → filename starts with `مقهى-الصباح-` (non-Latin letters are kept).
    - Brand named `!!!---...` → filename starts with `brand-` (fallback after sanitization empties it).
    - Brand named `A very long brand name with many many many many words to test the truncation at forty characters` → the `sanitized-brand-name` portion is exactly 40 chars max.
 
